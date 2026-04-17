@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Edgar Cardona - Senior Software Architect. Full-Stack & Cloud (AWS). Portfolio.">
+<title>Edgar Cardona · Senior Software Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-soft: #111111;
+    --bg-card: #141414;
+    --border: #1f1f1f;
+    --border-hover: #333;
+    --text: #e5e5e5;
+    --text-dim: #888;
+    --text-muted: #666;
+    --accent: #00d4aa;
+    --accent-dim: #00a885;
+    --max-width: 960px;
+  }
+  [data-theme="light"] {
+    --bg: #fafafa;
+    --bg-soft: #f0f0f0;
+    --bg-card: #ffffff;
+    --border: #e5e5e5;
+    --border-hover: #ccc;
+    --text: #0a0a0a;
+    --text-dim: #555;
+    --text-muted: #888;
+    --accent: #00806a;
+    --accent-dim: #006a57;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    transition: background 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--accent-dim); }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    transition: background 0.3s;
+  }
+  [data-theme="light"] nav {
+    background: rgba(250, 250, 250, 0.85);
+  }
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .nav-right {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* CONTAINERS */
+  section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 80px 24px 20px;
+  }
+  section:first-of-type { padding-top: 60px; }
+
+  /* HERO */
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero .lead {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 680px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .hero .stack-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-dim);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent-dim);
+    color: var(--bg);
+  }
+
+  /* SECTION TITLES */
+  h2 {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h2::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* ABOUT */
+  .about p {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+  .about strong { color: var(--text); font-weight: 600; }
+
+  /* STACK GRID */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .stack-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+  .stack-card:hover { border-color: var(--border-hover); }
+  .stack-card h3 {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .stack-card ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stack-card li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 3px 8px;
+    background: var(--bg-soft);
+    border-radius: 4px;
+  }
+
+  /* PROJECTS */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .project {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .project h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .project-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .project-context {
+    font-size: 12px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 10px;
+  }
+  .project p {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    flex-grow: 1;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .project-stack span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    background: var(--bg-soft);
+    color: var(--text-dim);
+    border-radius: 3px;
+  }
+  .project-link {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 22px;
+    border-left: 1px solid var(--border);
+  }
+  .job {
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .job-role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .job-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .job-company {
+    font-size: 14px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .job-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    max-width: 700px;
+  }
+
+  /* FREELANCE */
+  .freelance-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .freelance-box h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .freelance-box p {
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .freelance-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .freelance-services div {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .freelance-services div::before {
+    content: "→ ";
+    color: var(--accent);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent); }
+  .contact-card .label {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .contact-card a {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    word-break: break-all;
+  }
+  .contact-card a:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 80px;
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Language visibility */
+  [data-lang-content] { display: none; }
+  [data-lang="es"] [data-lang-content="es"],
+  [data-lang="en"] [data-lang-content="en"] { display: inline; }
+  [data-lang="es"] [data-lang-block="es"],
+  [data-lang="en"] [data-lang-block="en"] { display: block; }
+  [data-lang="es"] [data-lang-block="en"],
+  [data-lang="en"] [data-lang-block="es"] { display: none; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-inner { padding: 12px 18px; }
+    section { padding: 60px 18px 20px; }
+    .hero h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body data-lang="es">
+
+<nav>
+  <div class="nav-inner">
+    <span class="logo">~/edgar-cardona</span>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about" data-lang-content="es">Sobre mí</a><a href="#about" data-lang-content="en">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#projects" data-lang-content="es">Proyectos</a><a href="#projects" data-lang-content="en">Projects</a>
+        <a href="#experience" data-lang-content="es">Experiencia</a><a href="#experience" data-lang-content="en">Experience</a>
+        <a href="#contact" data-lang-content="es">Contacto</a><a href="#contact" data-lang-content="en">Contact</a>
+      </div>
+      <button class="nav-btn" id="langToggle">EN</button>
+      <button class="nav-btn" id="themeToggle">☼</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <h1>Edgar Cardona</h1>
+  <div class="role">Senior Software Architect · Full-Stack &amp; Cloud (AWS)</div>
+
+  <p class="lead" data-lang-block="es">
+    Arquitecto de software fullstack con más de 12 años diseñando y entregando sistemas escalables en entornos enterprise. Actualmente lidero decisiones arquitectónicas en Condo (PropTech). Especializado en arquitecturas event-driven, microservicios y serverless sobre AWS, con foco en clean architecture y performance.
+  </p>
+  <p class="lead" data-lang-block="en">
+    Full-stack software architect with 12+ years designing and shipping scalable systems in enterprise environments. Currently leading architectural decisions at Condo (PropTech). Specialized in event-driven, microservices and serverless architectures on AWS, with a focus on clean architecture and performance.
+  </p>
+
+  <div class="stack-inline">
+    <span class="pill">TypeScript</span>
+    <span class="pill">Node.js</span>
+    <span class="pill">NestJS</span>
+    <span class="pill">Go</span>
+    <span class="pill">Python</span>
+    <span class="pill">AWS</span>
+    <span class="pill">Next.js</span>
+    <span class="pill">Flutter</span>
+    <span class="pill">PostgreSQL</span>
+    <span class="pill">DynamoDB</span>
+  </div>
+
+  <div class="cta-row">
+    <a href="#contact" class="btn btn-primary" data-lang-content="es">Contáctame</a>
+    <a href="#contact" class="btn btn-primary" data-lang-content="en">Get in touch</a>
+    <a href="CV-Edgar-Cardona-ES.pdf" class="btn" download data-lang-content="es">Descargar CV (ES)</a>
+    <a href="CV-Edgar-Cardona-EN.pdf" class="btn" download data-lang-content="en">Download CV (EN)</a>
+    <a href="https://github.com/edarkzero" class="btn" target="_blank" rel="noopener">GitHub →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <h2 data-lang-content="es">Sobre mí</h2>
+  <h2 data-lang-content="en">About</h2>
+
+  <div data-lang-block="es">
+    <p>
+      Llevo construyendo software desde 2011. Hoy lidero decisiones arquitectónicas en productos con tráfico real: APIs GraphQL y REST, backends event-driven, microservicios sobre AWS y plataformas móviles con Flutter.
+    </p>
+    <p>
+      He liderado equipos de hasta <strong>15 desarrolladores</strong> bajo Kanban, cubriendo tanto rol de arquitecto como de <strong>DevOps</strong> (CI/CD, observabilidad, cloud ops). Trabajo con comodidad en el full-stack: <strong>TypeScript/Node.js</strong> y <strong>Go</strong> en backend, <strong>Next.js/Vue</strong> en frontend, <strong>Flutter</strong> en móvil.
+    </p>
+    <p>
+      He entregado soluciones para telecom (Movistar), turismo (Condor Travel), retail/marketing (Cheil, Wunderman Thompson), banca y universidades, OTT/streaming (Roku, Kodi) y salud. Actualmente enfocado en elevar productividad con IA aplicada al desarrollo (Claude Code, Cursor).
+    </p>
+  </div>
+
+  <div data-lang-block="en">
+    <p>
+      I've been building software since 2011. Today I drive architectural decisions on real-traffic products: GraphQL and REST APIs, event-driven backends, AWS microservices and mobile platforms with Flutter.
+    </p>
+    <p>
+      I've led teams of up to <strong>15 engineers</strong> under Kanban, covering both architect and <strong>DevOps</strong> responsibilities (CI/CD, observability, cloud ops). Comfortable across the full stack: <strong>TypeScript/Node.js</strong> and <strong>Go</strong> on the backend, <strong>Next.js/Vue</strong> on the frontend, <strong>Flutter</strong> for mobile.
+    </p>
+    <p>
+      I've delivered solutions for telecom (Movistar), travel (Condor Travel), retail/marketing (Cheil, Wunderman Thompson), banking and universities, OTT/streaming (Roku, Kodi) and healthcare. Currently focused on leveraging AI tooling to multiply engineering output (Claude Code, Cursor).
+    </p>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <h2>Stack</h2>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <h3 data-lang-content="es">Lenguajes</h3><h3 data-lang-content="en">Languages</h3>
+      <ul>
+        <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Go</li><li>PHP</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3>Backend</h3>
+      <ul>
+        <li>Node.js</li><li>NestJS</li><li>Express</li><li>Gorilla (Go)</li><li>GraphQL</li><li>REST</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3 data-lang-content="es">Frontend &amp; Mobile</h3><h3 data-lang-content="en">Frontend &amp; Mobile</h3>
+      <ul>
+        <li>Next.js</li><li>Vue.js</li><li>React</li><li>Flutter</li><li>Tailwind</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3>Cloud / AWS</h3>
+      <ul>
+        <li>Lambda</li><li>EC2</li><li>S3</li><li>DynamoDB</li><li>RDS</li><li>CloudWatch</li><li>API Gateway</li><li>SAM</li><li>CloudFormation</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3 data-lang-content="es">Bases de datos</h3><h3 data-lang-content="en">Databases</h3>
+      <ul>
+        <li>PostgreSQL</li><li>DynamoDB</li><li>MongoDB</li><li>Redis</li><li>MySQL</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3>DevOps / CI/CD</h3>
+      <ul>
+        <li>Docker</li><li>GitHub Actions</li><li>Linux</li><li>AWS SAM</li><li>CloudFormation</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3>Testing</h3>
+      <ul>
+        <li>Jest</li><li>Cypress</li><li>Playwright</li><li>Selenium</li><li>Unit</li><li>E2E</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3 data-lang-content="es">Arquitectura</h3><h3 data-lang-content="en">Architecture</h3>
+      <ul>
+        <li>Microservices</li><li>Event-Driven</li><li>Serverless</li><li>Clean Architecture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 data-lang-content="es">Proyectos destacados</h2>
+  <h2 data-lang-content="en">Featured projects</h2>
+
+  <div class="projects">
+
+    <div class="project">
+      <div class="project-header">
+        <h3>Condo Platform</h3>
+        <span class="project-period">2024 — Present</span>
+      </div>
+      <div class="project-context">@ Condo (Real Estate / PropTech) · Software Architect</div>
+      <p data-lang-block="es">Plataforma PropTech sobre AWS event-driven (Lambda + EventBridge + SQS + DynamoDB). Diseño de arquitectura cross-team, 8+ ADRs documentados, reducción de costos AWS ~25% y pipeline CI/CD con deploy time ~5 min.</p>
+      <p data-lang-block="en">PropTech platform on event-driven AWS (Lambda + EventBridge + SQS + DynamoDB). Cross-team architecture design, 8+ documented ADRs, AWS cost reduction ~25% and CI/CD pipeline with ~5 min deploy time.</p>
+      <div class="project-stack">
+        <span>TypeScript</span><span>Node.js</span><span>AWS Lambda</span><span>EventBridge</span><span>DynamoDB</span><span>SAM</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <h3>Movistar Digital Platforms</h3>
+        <span class="project-period">2020 — 2021</span>
+      </div>
+      <div class="project-context">@ Wunderman Thompson · Tech Lead</div>
+      <p data-lang-block="es">Plataformas digitales enterprise de Movistar con ~3M usuarios activos mensuales. Liderazgo técnico de 15 devs; mejora de Lighthouse score de ~60 a ~85 y reducción de PR review time de ~2 días a &lt;1 día.</p>
+      <p data-lang-block="en">Movistar's enterprise digital platforms reaching ~3M monthly active users. Technical leadership of 15 engineers; Lighthouse score improved from ~60 to ~85 and PR review time cut from ~2 days to &lt;1 day.</p>
+      <div class="project-stack">
+        <span>JavaScript</span><span>Node.js</span><span>Vue.js</span><span>Frontend Arch</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <h3>GraphQL Backend Platform</h3>
+        <span class="project-period">2021 — 2024</span>
+      </div>
+      <div class="project-context">@ Globant · Senior Backend Engineer</div>
+      <p data-lang-block="es">APIs GraphQL y servicios Node.js sirviendo ~1.5k RPS sostenidos para clientes enterprise. Reducción de latencia p95 en ~35% (800ms → 520ms); 5+ librerías compartidas reusadas cross-team.</p>
+      <p data-lang-block="en">GraphQL APIs and Node.js services sustaining ~1.5k RPS for enterprise clients. p95 latency reduced ~35% (800ms → 520ms); 5+ shared libraries reused cross-team.</p>
+      <div class="project-stack">
+        <span>Node.js</span><span>GraphQL</span><span>MongoDB</span><span>DynamoDB</span><span>AWS Lambda</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <h3>Cheil Backend Integrations</h3>
+        <span class="project-period">2024</span>
+      </div>
+      <div class="project-context">@ Cheil Perú · Senior Backend Engineer</div>
+      <p data-lang-block="es">Servicios backend y APIs para campañas digitales enterprise con ~500 req/min en pico. Integración de 4 APIs de terceros reduciendo response time ~20%; 3 releases mayores en 4 meses.</p>
+      <p data-lang-block="en">Backend services and APIs for enterprise digital campaigns sustaining ~500 req/min at peak. Integrated 4 third-party APIs cutting response time ~20%; delivered 3 major releases in 4 months.</p>
+      <div class="project-stack">
+        <span>Node.js</span><span>AWS</span><span>Lambda</span><span>S3</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <h3>TVMASPLUS / GenesisTV</h3>
+        <span class="project-period">2016 — present</span>
+      </div>
+      <div class="project-context">OTT Streaming Platform · Architect</div>
+      <p data-lang-block="es">Plataforma OTT privada: apps Roku (BrightScript/SceneGraph), add-ons Kodi (Python), panel de control web para gestión de canales, scheduling y control de acceso. App Android con streaming dinámico.</p>
+      <p data-lang-block="en">Private OTT platform: Roku apps (BrightScript/SceneGraph), Kodi add-ons (Python), web control panel for channel management, scheduling and access control. Android app with dynamic streaming.</p>
+      <div class="project-stack">
+        <span>BrightScript</span><span>Python</span><span>Android</span><span>PHP</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <h3>Nettoyage FAPA / Racol Peintres</h3>
+        <span class="project-period">2015 — 2016</span>
+      </div>
+      <div class="project-context">Corporate Sites · Canadá</div>
+      <p data-lang-block="es">Sitios web responsive backend + frontend para empresas canadienses de servicios (limpieza y pintura). Stack PHP + MySQL, diseño adaptado a desktop y móvil.</p>
+      <p data-lang-block="en">Responsive backend + frontend websites for Canadian service companies (cleaning and painting). PHP + MySQL stack, design adapted for desktop and mobile.</p>
+      <div class="project-stack">
+        <span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Responsive</span>
+      </div>
+      <a class="project-link" href="http://www.servicefapa.com" target="_blank" rel="noopener">servicefapa.com ↗</a>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <h3>ContigoSalud · LaQponera · Sqoops</h3>
+        <span class="project-period">2013 — 2016</span>
+      </div>
+      <div class="project-context">SaaS &amp; Public Portals · Perú / Chile</div>
+      <p data-lang-block="es">Plataformas SaaS y portales: ContigoSalud (salud, Chile), LaQponera (gestión de cupones con seguimiento multi-entidad), Sqoops (feed de noticias en tiempo real con preferencias de usuario). Integraciones Facebook/Twitter/Google Analytics/AdSense.</p>
+      <p data-lang-block="en">SaaS platforms and portals: ContigoSalud (healthcare, Chile), LaQponera (multi-entity coupon management platform), Sqoops (real-time news feed with user preferences). Facebook/Twitter/Google Analytics/AdSense integrations.</p>
+      <div class="project-stack">
+        <span>PHP</span><span>Yii</span><span>MySQL</span><span>jQuery</span><span>APIs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 data-lang-content="es">Experiencia profesional</h2>
+  <h2 data-lang-content="en">Professional experience</h2>
+
+  <div class="timeline">
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role" data-lang-content="es">Software Architect <span style="font-weight:400;font-size:13px;color:var(--text-muted);">(promoción desde Backend Developer)</span></div>
+        <div class="job-role" data-lang-content="en">Software Architect <span style="font-weight:400;font-size:13px;color:var(--text-muted);">(promoted from Backend Developer)</span></div>
+        <div class="job-date">Sep 2024 — Present</div>
+      </div>
+      <div class="job-company">Condo · Real Estate / PropTech · Remote</div>
+      <p class="job-desc" data-lang-block="es">Promoción a Architect tras ~9 meses como Backend Dev. Arquitectura event-driven AWS (Lambda + EventBridge + SQS + DynamoDB); 8+ ADRs; costos AWS -25%; CI/CD deploy ~5 min; mentoring técnico al equipo backend.</p>
+      <p class="job-desc" data-lang-block="en">Promoted to Architect after ~9 months as Backend Dev. Event-driven AWS architecture (Lambda + EventBridge + SQS + DynamoDB); 8+ ADRs; AWS costs -25%; CI/CD deploy ~5 min; technical mentoring of the backend team.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role" data-lang-content="es">Senior Backend Engineer (Node.js)</div>
+        <div class="job-role" data-lang-content="en">Senior Backend Engineer (Node.js)</div>
+        <div class="job-date">Jun 2024 — Sep 2024</div>
+      </div>
+      <div class="job-company">Cheil Perú · Lima</div>
+      <p class="job-desc" data-lang-block="es">Backend Node.js con ~500 req/min en pico; integración de 4 APIs de terceros (-20% response time); AWS ops con MTTR &lt;15 min; 3 releases mayores entregados.</p>
+      <p class="job-desc" data-lang-block="en">Node.js backend sustaining ~500 req/min at peak; 4 third-party API integrations (-20% response time); AWS ops with MTTR &lt;15 min; 3 major releases delivered.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role">Senior Backend Engineer (Node.js / GraphQL)</div>
+        <div class="job-date">Nov 2021 — May 2024</div>
+      </div>
+      <div class="job-company">Globant · Remote</div>
+      <p class="job-desc" data-lang-block="es">APIs GraphQL y Node.js sirviendo ~1.5k RPS; latencia p95 -35% (800ms→520ms); 5+ librerías compartidas (-30% onboarding time); coverage &gt;80% en módulos críticos (-40% bugs prod).</p>
+      <p class="job-desc" data-lang-block="en">GraphQL and Node.js APIs sustaining ~1.5k RPS; p95 latency -35% (800ms→520ms); 5+ shared libraries (-30% onboarding time); &gt;80% coverage on critical modules (-40% prod bugs).</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role">Senior Frontend Engineer / Tech Lead</div>
+        <div class="job-date">Aug 2020 — Nov 2021</div>
+      </div>
+      <div class="job-company">Wunderman Thompson · Remote</div>
+      <p class="job-desc" data-lang-block="es">Liderazgo de equipo de 15 devs entregando para ~3M usuarios Movistar. Lighthouse ~60→~85; PR review ~2d→&lt;1d; mentoring de ~8 juniors (3 alcanzaron seniority).</p>
+      <p class="job-desc" data-lang-block="en">Leadership of 15-dev team delivering for ~3M Movistar users. Lighthouse ~60→~85; PR review ~2d→&lt;1d; mentoring of ~8 juniors (3 reached seniority).</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role" data-lang-content="es">Development Lead / Tech Lead</div>
+        <div class="job-role" data-lang-content="en">Development Lead / Tech Lead</div>
+        <div class="job-date">Apr 2019 — Jul 2020</div>
+      </div>
+      <div class="job-company">Fabrik Perú · Lima</div>
+      <p class="job-desc" data-lang-block="es">10+ APIs RESTful y microservicios AWS. CI/CD pipelines (deploy ~40min→~8min). Coordinación de 5+ proyectos en paralelo. Code reviews y mentoring de 4 juniors.</p>
+      <p class="job-desc" data-lang-block="en">10+ RESTful APIs and AWS microservices. CI/CD pipelines (deploy ~40min→~8min). Coordination of 5+ parallel projects. Code reviews and mentoring of 4 junior devs.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role">Full-Stack Developer</div>
+        <div class="job-date">Jan 2019 — Apr 2019</div>
+      </div>
+      <div class="job-company">Caleidos · Lima</div>
+      <p class="job-desc" data-lang-block="es">Consultoría para banca y universidades. PHP / Laravel / Vue.js / MySQL sobre AWS.</p>
+      <p class="job-desc" data-lang-block="en">Consulting for banking and university clients. PHP / Laravel / Vue.js / MySQL on AWS.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role">PHP Analyst Developer</div>
+        <div class="job-date">Jul 2018 — Jan 2019</div>
+      </div>
+      <div class="job-company">Indra · Lima</div>
+      <p class="job-desc" data-lang-block="es">Consultoría IT: PHP, Java, Python, JavaScript con Oracle SQL / MariaDB / Sybase. Ticketing Remedy.</p>
+      <p class="job-desc" data-lang-block="en">IT consulting: PHP, Java, Python, JavaScript with Oracle SQL / MariaDB / Sybase. Remedy ticketing.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role">Backend Developer</div>
+        <div class="job-date">Mar 2017 — Jul 2018</div>
+      </div>
+      <div class="job-company">Condor Travel · Lima</div>
+      <p class="job-desc" data-lang-block="es">Integraciones y desarrollo de web services y APIs para la industria de turismo.</p>
+      <p class="job-desc" data-lang-block="en">Integrations and development of web services and APIs for the travel industry.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-role" data-lang-content="es">Experiencia previa</div>
+        <div class="job-role" data-lang-content="en">Earlier experience</div>
+        <div class="job-date">2011 — 2017</div>
+      </div>
+      <div class="job-company">Codiseum · Arte Impreso Americano · Flowserve</div>
+      <p class="job-desc" data-lang-block="es">Web/móvil/desktop, apps Roku y Kodi, e-commerce, APIs REST, integraciones con Facebook/Twitter/Google APIs, administración de servidores Linux y soporte IT empresarial.</p>
+      <p class="job-desc" data-lang-block="en">Web/mobile/desktop, Roku and Kodi apps, e-commerce, REST APIs, Facebook/Twitter/Google APIs integrations, Linux server administration and enterprise IT support.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FREELANCE -->
+<section id="freelance">
+  <h2 data-lang-content="es">Freelance / Consultoría</h2>
+  <h2 data-lang-content="en">Freelance / Consulting</h2>
+
+  <div class="freelance-box">
+    <h3 data-lang-content="es">Disponible para engagements</h3>
+    <h3 data-lang-content="en">Available for engagements</h3>
+
+    <p data-lang-block="es">Colaboraciones freelance y consultoría técnica, remoto desde Lima. Foco en arquitectura, AWS y liderazgo técnico. Escríbeme para discutir scope y disponibilidad.</p>
+    <p data-lang-block="en">Freelance collaborations and technical consulting, remote from Lima. Focus on architecture, AWS and technical leadership. Reach out to discuss scope and availability.</p>
+
+    <div class="freelance-services">
+      <div data-lang-block="es">Arquitectura de soluciones cloud-native (AWS)</div>
+      <div data-lang-block="en">Cloud-native solution architecture (AWS)</div>
+
+      <div data-lang-block="es">Diseño de APIs (REST / GraphQL)</div>
+      <div data-lang-block="en">API design (REST / GraphQL)</div>
+
+      <div data-lang-block="es">Migración a microservicios y serverless</div>
+      <div data-lang-block="en">Microservices &amp; serverless migrations</div>
+
+      <div data-lang-block="es">Automatización DevOps (CI/CD)</div>
+      <div data-lang-block="en">DevOps automation (CI/CD)</div>
+
+      <div data-lang-block="es">Liderazgo técnico y mentoring</div>
+      <div data-lang-block="en">Technical leadership &amp; mentoring</div>
+
+      <div data-lang-block="es">Fullstack development (TS, Go, Python)</div>
+      <div data-lang-block="en">Full-stack development (TS, Go, Python)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 data-lang-content="es">Contacto</h2>
+  <h2 data-lang-content="en">Contact</h2>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="label">Email</div>
+      <a href="mailto:edgarcardona87@gmail.com">edgarcardona87@gmail.com</a>
+    </div>
+    <div class="contact-card">
+      <div class="label">LinkedIn</div>
+      <a href="https://www.linkedin.com/in/edgar-cardona-6388658a/" target="_blank" rel="noopener">edgar-cardona-6388658a</a>
+    </div>
+    <div class="contact-card">
+      <div class="label">GitHub</div>
+      <a href="https://github.com/edarkzero" target="_blank" rel="noopener">@edarkzero</a>
+    </div>
+    <div class="contact-card">
+      <div class="label" data-lang-content="es">Ubicación</div>
+      <div class="label" data-lang-content="en">Location</div>
+      <a data-lang-content="es">Lima, Perú — Remoto / Relocación</a>
+      <a data-lang-content="en">Lima, Peru — Remote / Relocation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <span data-lang-content="es">© 2026 Edgar Cardona · Construido con HTML + CSS, sin frameworks</span>
+    <span data-lang-content="en">© 2026 Edgar Cardona · Built with plain HTML + CSS, no frameworks</span>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  if (savedTheme === 'light') {
+    document.body.setAttribute('data-theme', 'light');
+    themeBtn.textContent = '☾';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isLight = document.body.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.body.removeAttribute('data-theme');
+      themeBtn.textContent = '☼';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.body.setAttribute('data-theme', 'light');
+      themeBtn.textContent = '☾';
+      localStorage.setItem('theme', 'light');
+    }
+  });
+
+  // Language toggle
+  const langBtn = document.getElementById('langToggle');
+  const savedLang = localStorage.getItem('lang') || 'es';
+  document.body.setAttribute('data-lang', savedLang);
+  document.documentElement.setAttribute('lang', savedLang);
+  langBtn.textContent = savedLang === 'es' ? 'EN' : 'ES';
+
+  langBtn.addEventListener('click', () => {
+    const current = document.body.getAttribute('data-lang');
+    const next = current === 'es' ? 'en' : 'es';
+    document.body.setAttribute('data-lang', next);
+    document.documentElement.setAttribute('lang', next);
+    langBtn.textContent = next === 'es' ? 'EN' : 'ES';
+    localStorage.setItem('lang', next);
+  });
+</script>
+
+</body>
+</html>
